@@ -21,6 +21,8 @@ trafilatura (news).
 
 ## Run
 
+Ready-made image: `ghcr.io/airanis/mcp:0.1` (amd64, arm64). To build it yourself:
+
     docker build --build-context harness=../harness -t airanis-mcp .
     docker run --rm -e AIRANIS_SERVERS=geo,weather -p 8411:8411 -p 8412:8412 \
         -e GEO_MCP_HOST=0.0.0.0 -e WEATHER_MCP_HOST=0.0.0.0 airanis-mcp
