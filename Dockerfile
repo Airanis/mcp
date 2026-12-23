@@ -15,6 +15,7 @@ COPY --from=harness airanis_harness ./airanis_harness
 COPY --from=harness airanis_mcp ./airanis_mcp
 COPY airanis_servers ./airanis_servers
 COPY texts ./texts
+COPY LICENSE NOTICE ./
 
 RUN useradd --system --home /app airanis && mkdir -p /app/tile-cache /app/data && chown airanis /app/tile-cache /app/data
 USER airanis
