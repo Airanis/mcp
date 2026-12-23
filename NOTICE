@@ -1,0 +1,11 @@
+Airanis MCP servers
+Copyright 2026 Vincent (airanis.org)
+
+This product is part of Airanis (https://github.com/airanis).
+Originally developed by Vincent.
+
+Redistributions and derivative works must retain this NOTICE file, as required by
+section 4(d) of the Apache License, Version 2.0.
+
+The map server draws OpenStreetMap tiles (© OpenStreetMap contributors, ODbL); the weather server uses
+Open-Meteo (CC BY 4.0); the encyclopedia server, Wikipedia and Vikidia (CC BY-SA).

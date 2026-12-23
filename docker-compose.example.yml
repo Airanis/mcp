@@ -1,0 +1,32 @@
+# The servers next to an Airanis harness. Build from this folder, with the harness repository beside it.
+services:
+  mcp:
+    build:
+      context: .
+      additional_contexts:
+        harness: ../harness
+    image: airanis-mcp
+    restart: unless-stopped
+    environment:
+      - AIRANIS_LANG=en
+      - AIRANIS_SERVERS=geo,weather,web,encyclopedia,map,images,chart,office,news,shopping,music
+      # Every server listens on 0.0.0.0 inside the container: give each one a token (the harness sends it, see
+      # token_env in [mcp.<name>]), or keep the ports off the network.
+      - GEO_MCP_HOST=0.0.0.0
+      - WEATHER_MCP_HOST=0.0.0.0
+      - WEB_MCP_HOST=0.0.0.0
+      - ENCYCLOPEDIA_MCP_HOST=0.0.0.0
+      - MAP_MCP_HOST=0.0.0.0
+      - IMAGES_MCP_HOST=0.0.0.0
+      - CHART_MCP_HOST=0.0.0.0
+      - OFFICE_MCP_HOST=0.0.0.0
+      - NEWS_MCP_HOST=0.0.0.0
+      - SHOPPING_MCP_HOST=0.0.0.0
+      - SHOPPING_GROUP=family                  # members of this group share their lists
+      - AIRANIS_DATA_URL=http://harness:8760   # the harness, as this container reaches it
+      - SEARXNG_URL=http://searxng:8080
+    volumes:
+      - map-tiles:/app/tile-cache
+
+volumes:
+  map-tiles:

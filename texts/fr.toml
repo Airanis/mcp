@@ -1,0 +1,424 @@
+# Textes français des serveurs MCP d'Airanis, pour le harness : ajoutez ce dossier aux [texts] dirs de harness.toml
+# (les noms de groupe sont ceux des sections [mcp.<nom>] ; renommez les clés si vous en choisissez d'autres).
+
+[groups.geo]
+label = "Géographie"
+description = "Calculs à partir de coordonnées : distance, cap, point d'arrivée, milieu, alignement, intersection, soleil."
+routing = """
+Quelle distance à vol d'oiseau entre ces deux points ?
+Dans quelle direction est ce lieu depuis chez moi ?
+Où sera le soleil à 18 h depuis la terrasse ?
+Le milieu entre ces trois villes
+"""
+
+[tools.geo.distance]
+description = "Distance en km entre deux points, avec le cap dans chaque sens."
+[tools.geo.bearing]
+description = "Cap (degrés depuis le nord) d'un point A vers un point B."
+[tools.geo.destination_point]
+description = "Point atteint en suivant un cap sur une distance depuis un lieu."
+params.bearing_deg = "Cap en degrés (0 nord, 90 est, 180 sud, 270 ouest)"
+params.dist_km = "Distance en kilomètres"
+[tools.geo.midpoint]
+description = "Centre géographique de plusieurs points."
+params.points = "Points [[lat, lon], …] en degrés décimaux"
+[tools.geo.alignment]
+description = "Dans quelle mesure des points sont alignés : score R², 1,0 = parfaitement alignés."
+params.points = "Points [[lat, lon], …] en degrés décimaux"
+[tools.geo.line_intersection]
+description = "Point où la droite 1-2 croise la droite 3-4 (approximation plane, moins de 500 km)."
+[tools.geo.solar_azimuth]
+description = "Azimut et hauteur du soleil en un lieu et à une heure."
+params.datetime_utc = "Date et heure UTC, ISO 8601 (ex. 2026-06-21T12:00:00) ; vide : maintenant"
+
+[groups.weather]
+label = "Météo"
+description = "Météo actuelle et prévisions jour par jour (jusqu'à 16 jours) d'une ville."
+hint = "Recopie les dates telles que l'outil les écrit, sans recalculer le jour de la semaine."
+routing = """
+Quel temps fera-t-il demain ?
+Météo à Lisbonne ce week-end
+Il va pleuvoir samedi ?
+Quelle température cet après-midi ?
+Faut-il prendre un parapluie aujourd'hui ?
+Il y aura du vent pour la sortie en mer ?
+"""
+
+[tools.weather.get_weather]
+description = "Météo actuelle et prévisions jour par jour (jusqu'à 16 jours) d'une ville. Sans dates : aujourd'hui et les deux jours suivants."
+params.city = "Ville, avec son pays si ambigu (ex. « Paris », « Saint-Claude, France »)"
+params.start_date = "Premier jour voulu, AAAA-MM-JJ (défaut : aujourd'hui)"
+params.end_date = "Dernier jour voulu, AAAA-MM-JJ (défaut : premier jour + 2)"
+
+[groups.web]
+label = "Web"
+description = "Chercher sur le web et lire une page."
+hint = "Cite les adresses utilisées."
+routing = """
+Trouve un serrurier ouvert le dimanche à Nantes
+Cherche un bon restaurant italien près de la gare
+Trouve des avis sur ce robot cuiseur
+Trouve le téléphone de la mairie
+Cherche sur internet le prix d'un vélo cargo
+Quels sont les horaires de la médiathèque ?
+Vérifie cette information sur le web
+Quelle est la dernière version de Firefox ?
+Lis cette page et résume-la
+"""
+
+[tools.web.search_web]
+description = "Cherche sur le web : titre, adresse et extrait des meilleurs résultats (images : les images aussi)."
+params.query = "Ce qu'il faut chercher"
+params.categories = "Type de résultats"
+params.num_results = "Nombre de résultats (20 au plus)"
+[tools.web.read_page]
+description = "Lit une page web (ou un fichier texte) et en renvoie le texte lisible."
+params.url = "Adresse de la page (http ou https)"
+params.max_chars = "Longueur maximale du texte"
+
+[groups.encyclopedia]
+label = "Encyclopédie"
+description = "Connaissances générales tirées de Wikipédia, ou de Vikidia pour les enfants."
+hint = "Donne la source."
+routing = """
+Qui a inventé le téléphone ?
+Quand a été construite la cathédrale de Chartres ?
+Quelle est la capitale de l'Australie ?
+C'est quoi un trou noir ?
+Qui était Victor Hugo ?
+Explique-moi la photosynthèse avec une source
+Cherche dans Wikipédia l'histoire de Lyon
+Cherche sur Vikidia les volcans pour un enfant
+"""
+
+[tools.encyclopedia.search_encyclopedia]
+description = "Résumé court d'un article d'encyclopédie (Wikipédia, ou Vikidia pour les enfants), avec sa source."
+params.query = "Sujet à chercher"
+params.source = "vikidia (pour les enfants) ou wikipedia"
+params.sentences = "Longueur du résumé, en phrases"
+
+[groups.map]
+label = "Cartes"
+description = "Cartes OpenStreetMap de lieux réels, avec repères et tracés."
+hint = "N'invente jamais de coordonnées : trouve-les d'abord."
+routing = """
+Montre-moi ces lieux sur une carte
+Place ces adresses sur une carte
+Fais une carte de la balade
+Où se trouvent ces restaurants ?
+"""
+
+[tools.map.show_map]
+description = "Dessine une carte OpenStreetMap avec des points et des tracés, donnée à la personne en image, avec la liste numérotée."
+params.points = "Points : {lat, lon, label?, group? (une couleur et une légende par groupe), color?}"
+params.lines = "Tracés : {points: [[lat, lon], …], color?}"
+params.title = "Titre court écrit sur la carte"
+params.numbered = "Repères numérotés (sinon libellés à côté)"
+params.max_zoom = "Zoom le plus proche, de 3 à 17"
+
+[groups.images]
+label = "Retouche d'images"
+description = "Retouches exactes de la photo envoyée (ou de la dernière créée) : recadrer, redimensionner, pivoter, régler, flouter, texte, annotations, assembler, convertir, métadonnées ; mosaïque d'une vidéo (une image toutes les quelques secondes)."
+hint = "Positions en % de l'image. Une retouche par appel ; enchaîne-les."
+routing = """
+Recadre cette photo en carré
+Floute les visages sur l'image
+Écris un texte en haut de la photo
+Mets la photo en noir et blanc
+Réduis la taille de cette image
+Retire les données GPS de la photo
+Fais une mosaïque de cette vidéo
+Montre-moi la vidéo image par image toutes les 10 secondes
+"""
+
+[tools.images.crop]
+description = "Recadre l'image : une zone en %, ou un format (1:1, 16:9…) avec la partie à garder."
+params.zone = "[gauche, haut, droite, bas] en % de l'image (0-100)"
+params.ratio = "Ou un format : 1:1, 4:3, 16:9, 9:16, 3:2…"
+params.position = "Avec un format : la partie à garder"
+[tools.images.resize]
+description = "Change la taille : largeur et/ou hauteur, plus grand côté, ou pourcentage."
+params.width = "Largeur en pixels (la hauteur suit si seule)"
+params.height = "Hauteur en pixels (la largeur suit si seule)"
+params.max_side = "Plus grand côté en pixels"
+params.percent = "Échelle en % (50 = moitié)"
+[tools.images.rotate]
+description = "Pivote (degrés, sens horaire) et/ou retourne l'image."
+params.angle = "Degrés, sens horaire"
+params.mirror = "Miroir"
+params.background = "Couleur des coins après une rotation qui n'est pas un angle droit"
+[tools.images.adjust]
+description = "Règle luminosité, contraste, saturation, netteté (-100 à +100) et/ou un style (noir et blanc, sépia, auto)."
+params.brightness = "-100 à +100, 0 inchangé"
+params.style = "Un style (auto : contraste automatique)"
+[tools.images.blur]
+description = "Masque des zones de l'image (visages, plaques…) : flou, pixelisation ou bandeau noir."
+params.zones = "Zones à masquer : [[gauche, haut, droite, bas], …] en %"
+params.style = "Façon de masquer"
+params.strength = "1 à 100"
+[tools.images.add_text]
+description = "Écrit du texte sur l'image : en haut et/ou en bas (style mème), ou un texte à une position."
+params.top = "Texte en haut (style mème)"
+params.bottom = "Texte en bas (style mème)"
+params.text = "Ou un seul texte, placé selon position"
+params.position = "Où va le texte"
+params.color = "Couleur des lettres"
+params.outline = "Couleur du contour"
+params.size = "Hauteur des lettres en % de l'image (3-20)"
+params.capitals = "Majuscules pour haut et bas"
+[tools.images.annotate]
+description = "Dessine des cadres, cercles, flèches et étiquettes sur l'image."
+params.items = "Repères : {type: box|circle|arrow|line|text, zone (box, circle) ou start/end [x, y] (arrow, line) ou position [x, y] (text), en % ; color ; text}"
+[tools.images.combine]
+description = "Assemble les images envoyées (2 ou 3) côte à côte ou l'une sous l'autre, avec légendes."
+params.layout = "Disposition"
+params.captions = "Une légende par image"
+[tools.images.convert]
+description = "Convertit l'image (JPEG, PNG, WebP), éventuellement sous une taille de fichier."
+params.format = "Format voulu"
+params.quality = "30 à 100"
+params.max_kb = "Taille à ne pas dépasser, en Ko (0 : aucune)"
+[tools.images.video_mosaic]
+description = "Mosaïque d'une vidéo de la conversation : une image toutes les quelques secondes, avec son temps, en grille, pour voir son déroulé d'un coup d'œil (affichée, rien n'est gardé)."
+params.every = "Secondes entre deux images ; 0 = selon la durée"
+params.count = "Ou combien d'images sur toute la vidéo (60 au plus)"
+params.video = "Quelle vidéo de la conversation (son nom) ; vide = la dernière"
+[tools.images.info]
+description = "Taille, format et métadonnées de l'image (date, appareil, présence d'une position GPS)."
+[tools.images.remove_metadata]
+description = "La même image sans ses métadonnées (ni position GPS, ni appareil, ni date)."
+
+[groups.chart]
+label = "Graphiques"
+description = "Graphiques à partir de données présentes dans la conversation ou données par un autre outil."
+hint = "N'invente jamais de valeurs."
+routing = """
+Fais-moi un graphique de ces chiffres
+Trace l'évolution sur un graphe
+Montre ça sous forme de camembert
+Fais un histogramme par mois
+"""
+
+[tools.chart.create_chart]
+description = "Fait un graphique à partir de lignes de données et le donne à la personne en image. Ne jamais inventer de valeurs manquantes."
+params.title = "Titre court et descriptif"
+params.data = "Lignes de données, valeurs simples uniquement"
+params.x_field = "Champ exact de l'axe X (ou des parts d'un camembert)"
+params.y_field = "Champ numérique exact de l'axe Y (ou de la taille des parts)"
+params.color_field = "Champ de série optionnel ; obligatoire pour une heatmap"
+params.description = "Sous-titre optionnel"
+params.y_reverse = "Axe Y inversé (une profondeur qui descend)"
+
+[groups.office]
+label = "Documents Office"
+description = "Lire, modifier (toujours une nouvelle version) ou écrire des documents Word, Excel et PowerPoint joints à la conversation."
+hint = "Désigne un document par son nom de fichier. Le lien de la nouvelle version est donné à la personne : ne l'invente pas."
+routing = """
+Rajoute une diapositive à la présentation
+Ajoute un paragraphe à la fin du document
+Lis ce document Word et résume-le
+Crée un tableau Excel avec ces données
+Fais une présentation PowerPoint de 5 diapositives
+Ajoute une ligne dans le tableur
+Remplace ce nom dans le document
+Renvoie-moi le fichier au format docx
+"""
+
+[tools.office.read_docx]
+description = "Texte d'un document Word de la conversation (paragraphes, puis tableaux)."
+params.document = "Nom du fichier (vide : le dernier de ce type)"
+[tools.office.read_xlsx]
+description = "Une feuille d'un classeur Excel de la conversation ; sans sheet_name, la liste des feuilles."
+params.document = "Nom du fichier (vide : le dernier de ce type)"
+params.sheet_name = "Nom exact de la feuille (vide : liste des feuilles)"
+[tools.office.read_pptx]
+description = "Texte de chaque diapositive d'une présentation PowerPoint de la conversation."
+params.document = "Nom du fichier (vide : le dernier de ce type)"
+[tools.office.edit_docx]
+description = "Modifie un document Word : remplace un texte trouvé tel quel et/ou ajoute un paragraphe à la fin. Donne une nouvelle version."
+params.document = "Nom du fichier (vide : le dernier de ce type)"
+params.find = "Texte exact à remplacer (vide : seulement ajouter)"
+params.replace = "Texte de remplacement"
+params.append = "Paragraphe à ajouter à la fin"
+[tools.office.edit_xlsx]
+description = "Modifie un classeur Excel : change une cellule et/ou ajoute une ligne en fin de feuille. Donne une nouvelle version."
+params.document = "Nom du fichier (vide : le dernier de ce type)"
+params.sheet_name = "Nom exact de la feuille"
+params.cell = "Cellule à changer, ex. B3"
+params.value = "Nouvelle valeur de la cellule (texte ou nombre)"
+params.append_row = "Valeurs d'une ligne à ajouter en fin de feuille"
+[tools.office.edit_pptx]
+description = "Modifie une présentation PowerPoint : remplace le texte d'une diapositive et/ou ajoute une diapositive titre + puces. Donne une nouvelle version."
+params.document = "Nom du fichier (vide : le dernier de ce type)"
+params.slide_index = "Diapositive à changer, à partir de 1 (0 : aucune)"
+params.new_text = "Nouveau texte de la première zone de texte de cette diapositive"
+params.add_slide_title = "Titre d'une diapositive à ajouter à la fin"
+params.add_slide_bullets = "Puces de cette nouvelle diapositive"
+[tools.office.write_docx]
+description = "Écrit un nouveau document Word (un titre, puis des paragraphes)."
+params.paragraphs = "Paragraphes, dans l'ordre"
+[tools.office.write_xlsx]
+description = "Écrit un nouveau classeur Excel à partir de lignes de valeurs."
+params.rows = "Lignes, chacune une liste de valeurs ; la première peut être les en-têtes"
+[tools.office.write_pptx]
+description = "Écrit une nouvelle présentation PowerPoint : une diapositive de titre, puis des diapositives titre + puces."
+params.slides = "Diapositives : {title, bullets: [texte, …]}"
+
+[groups.news]
+label = "Actualités"
+description = "Actualités d'un sujet ou d'une période (moteurs d'actualités et flux choisis), et texte intégral d'un article."
+hint = "Cite toujours le média, la date et un lien direct pour chaque information."
+routing = """
+Quelles sont les dernières actualités ?
+Résumé des infos du jour avec les sources
+Que s'est-il passé dans le monde aujourd'hui ?
+Quoi de neuf dans l'actualité économique ?
+Résume l'actualité sportive de la semaine
+Les infos sur la réforme des retraites
+Du nouveau sur le conflit en Ukraine ?
+"""
+
+[tools.news.search_news]
+description = "Cherche, fusionne et trie les actualités d'une période, avec le nombre d'articles par média et par jour."
+params.query = "Sujet (\"expression exacte\", -mot exclu, OR). Vide : dernières nouvelles des flux"
+params.period = "2h, 24h, aujourd'hui, hier, cette semaine, la semaine dernière, 7 jours, ce mois-ci, le mois dernier, septembre 2026…"
+params.date_from = "Ou un premier jour, AAAA-MM-JJ"
+params.date_to = "Et un dernier jour, AAAA-MM-JJ"
+params.scope = "all (tout), feeds (flux choisis seuls) ou web (moteurs d'actualités seuls)"
+params.language = "Code de langue pour le web (fr, en, de…)"
+params.source = "Un seul média (ex. bbc, lemonde)"
+params.limit = "50 au plus"
+[tools.news.read_article]
+description = "Texte intégral d'un article (un article payant peut être partiel)."
+params.url = "Adresse de l'article"
+[tools.news.list_news_sources]
+description = "Les sources : flux RSS/Atom choisis et moteurs d'actualités du web."
+
+[groups.reading]
+label = "Documents longs"
+description = "Romans, rapports, gros PDF joints à la conversation : plan, recherche, lecture, fiches de lecture, analyse."
+hint = "Ne réponds jamais de mémoire sur le contenu d'un document long : utilise ces outils et cite section et page."
+routing = """
+Résume-moi ce livre
+Où apparaît ce personnage pour la première fois ?
+Que dit le rapport sur les coûts ?
+Lis-moi le chapitre 3
+Fais la liste des personnages du roman
+Y a-t-il des incohérences dans la chronologie de mon manuscrit ?
+"""
+
+[tools.reading.long_documents]
+description = "Les documents longs de la personne (romans, gros PDF…) et l'avancement de leur préparation."
+[tools.reading.plan_document]
+description = "Plan d'un document long : sections (chapitres) avec pages et nombre de mots."
+params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
+[tools.reading.search_document]
+description = "Passages d'un document long qui répondent à une question, avec section et page."
+params.question = "La question complète"
+params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
+params.n = "Nombre de passages, 1 à 12"
+[tools.reading.read_document]
+description = "Texte intégral d'une section (chapitre) ou de pages d'un document long, par tranches de 12 000 caractères."
+params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
+params.section = "Numéro de section (voir le plan)"
+params.page_start = "Ou une première page (0 : par section)"
+params.page_end = "Dernière page"
+params.offset = "Pour continuer une longue section : le caractère indiqué à la fin de la tranche précédente"
+[tools.reading.notes_document]
+description = "Fiches de lecture de sections d'un document long (résumé, personnages, lieux et moments, à retenir)."
+params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
+params.sections = "Sections : 3, 3-7, 1,4,9 ; vide : toutes"
+[tools.reading.analyse_document]
+description = "Une consigne appliquée à tout un document long (ou à des sections), d'après ses fiches de lecture ou son texte intégral."
+params.instruction = "Ce qu'il faut faire sur le document (lister les personnages, repérer les incohérences…)"
+params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
+params.sections = "Sections : 3, 3-7 ; vide : toutes"
+params.full_text = "Travailler sur le texte intégral (seulement pour quelques sections courtes)"
+
+[groups.shopping]
+label = "Courses"
+description = "Listes de courses du foyer : ajouter, cocher, scanner un produit, achats habituels."
+hint = "Ajoute les articles tels qu'ils sont dits, avec leur quantité. « J'ai acheté… » : remove_items avec bought vrai. Pour scanner : scan_product, puis add_barcode avec le code reçu."
+routing = """
+Ajoute du lait à la liste de courses
+Il faut racheter des œufs et du beurre
+Qu'est-ce qu'il y a sur la liste de courses ?
+J'ai acheté le pain et les pâtes
+Je veux scanner un produit
+Vide la liste de courses
+Qu'est-ce qu'on achète d'habitude ?
+"""
+
+[tools.shopping.show_list]
+description = "Ce qu'il y a sur une liste de courses."
+params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
+
+[tools.shopping.lists]
+description = "Les listes de courses existantes, avec leur nombre d'articles."
+
+[tools.shopping.add_items]
+description = "Ajoute des articles à une liste de courses (un article déjà présent n'est pas ajouté deux fois)."
+params.items = "Les articles, tels qu'ils sont dits, avec leur quantité s'il y en a (« 2 l de lait »)"
+params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
+
+[tools.shopping.remove_items]
+description = "Retire des articles d'une liste de courses : achetés, ou plus nécessaires."
+params.items = "Les articles à retirer, tels qu'ils sont sur la liste ou approchant"
+params.bought = "Vrai s'ils ont été achetés (retenus comme achats habituels), faux s'ils ne sont simplement plus nécessaires"
+params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
+
+[tools.shopping.clear_list]
+description = "Vide une liste de courses (après les courses, quand tout a été acheté ou n'est plus nécessaire)."
+params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
+
+[tools.shopping.usual_items]
+description = "Ce qui est acheté d'habitude, d'après les courses passées : pour suggérer quoi ajouter."
+params.query = "Ce qu'il faut chercher (« petit-déjeuner », « ménage »…) ; vide : tout"
+
+[tools.shopping.scan_product]
+description = "Ouvre le lecteur de code-barres de la personne pour ajouter un produit par son code (quand elle veut scanner)."
+params.list_name = "Liste où ajouter le produit (par défaut : la principale)"
+
+[tools.shopping.photograph_list]
+description = "Ouvre l'appareil photo de la personne pour photographier une liste écrite, une recette ou un placard ; ajoute ensuite ce qu'on y voit avec add_items."
+
+[tools.shopping.add_barcode]
+description = "Ajoute un produit à une liste de courses à partir de son code-barres (après un scan)."
+params.code = "Les chiffres du code-barres (EAN-13, UPC…)"
+params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
+
+[groups.music]
+label = "Musique"
+description = "Métronome qui sonne sur le téléphone, tablatures de guitare (basse, ukulélé…) lues, transposées ou réécrites pour un autre accordage, doigtés d'accords."
+hint = "Le métronome et les tablatures s'affichent sous la réponse : ne les recopie pas en texte."
+routing = """
+Lance un métronome à 90
+Un métronome pour une valse à 120
+Affiche cette tablature
+Transpose cette tab d'un ton
+Réécris ce riff pour l'accordage drop D
+Comment on joue Fa dièse mineur à la guitare ?
+Montre-moi les accords Do Sol La mineur Fa
+"""
+
+[tools.music.metronome]
+description = "Affiche un métronome que la personne lance sur son téléphone (tempo modifiable, tempo au toucher)."
+params.bpm = "Tempo, de 20 à 300 battements par minute"
+params.beats = "Temps par mesure (3 pour une valse, 4 le plus souvent, 6 pour du 6/8)"
+params.subdivision = "Clics par temps : 1, 2 (croches), 3 (triolets) ou 4 (doubles croches)"
+params.accent = "Un clic plus fort sur le premier temps"
+[tools.music.show_tablature]
+description = "Affiche une tablature de guitare (basse, ukulélé…), lue en ASCII ou depuis des notes, éventuellement transposée ou réécrite pour un autre accordage, avec un métronome à son tempo."
+params.tab = "Une tablature ASCII (une ligne par corde, la plus aiguë en haut, ex. e|--0--3--|) ; vide si notes est donné"
+params.notes = "Ou les notes : {\"t\": colonne, \"s\": corde (0 = la plus grave), \"f\": case}"
+params.tuning = "standard, drop-d, half-step, whole-step, open-g, open-d, dadgad, bass, bass-5, ukulele, 7-string, ou les notes de la plus grave (« D A D G B E »)"
+params.transpose_by = "Demi-tons pour monter (+) ou descendre (-)"
+params.to_tuning = "La réécrire pour un autre accordage (même nombre de cordes)"
+params.capo = "Case du capodastre à indiquer (les cases comptent depuis lui)"
+params.tempo = "Tempo en bpm, pour proposer un métronome ; 0 = aucun"
+params.title = "Titre"
+[tools.music.chord_shapes]
+description = "Montre comment jouer des accords à la guitare en accordage standard (position ouverte, sinon barré), en tablature, une colonne par accord. Écris les accords en notation anglaise (C, Am, F#m, Bb7…)."
+params.chords = "Accords séparés par des espaces ou des virgules (C Am F G, Bb7, F#m…)"
+params.title = "Titre"
+

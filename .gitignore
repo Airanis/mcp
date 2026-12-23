@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+tile-cache/
+.pytest_cache/
