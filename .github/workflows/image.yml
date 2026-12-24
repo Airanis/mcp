@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 env:
-  HARNESS_REF: v0.1.0      # the harness version this image is built with
+  HARNESS_REF: v0.2.0      # the harness version this image is built with
 jobs:
   test:
     runs-on: ubuntu-24.04
