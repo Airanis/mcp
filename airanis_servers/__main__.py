@@ -1,5 +1,5 @@
 """All the servers in one process, each on its own port: `python -m airanis_servers` (AIRANIS_SERVERS chooses them,
-comma-separated; default all). One of them alone: `python -m airanis_servers.<name>`."""
+comma-separated; default all but code, which needs its sandbox). One of them alone: `python -m airanis_servers.<name>`."""
 from __future__ import annotations
 
 import asyncio
@@ -11,11 +11,11 @@ import uvicorn
 
 SERVERS = {"geo": "Geo", "weather": "Weather", "web": "Web", "encyclopedia": "Encyclopedia", "map": "Map",
            "images": "Images", "chart": "Chart", "office": "Office", "news": "News", "reading": "Reading",
-           "shopping": "Shopping", "music": "Music"}
+           "shopping": "Shopping", "music": "Music", "code": "Code"}
 
 
 async def main() -> None:
-    wanted = [s.strip() for s in os.environ.get("AIRANIS_SERVERS", ",".join(SERVERS)).split(",") if s.strip()]
+    wanted = [s.strip() for s in os.environ.get("AIRANIS_SERVERS", ",".join(s for s in SERVERS if s != "code")).split(",") if s.strip()]
     unknown = set(wanted) - set(SERVERS)
     if unknown:
         raise SystemExit(f"unknown servers: {sorted(unknown)} (known: {sorted(SERVERS)})")

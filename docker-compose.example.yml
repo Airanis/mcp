@@ -9,7 +9,7 @@ services:
     restart: unless-stopped
     environment:
       - AIRANIS_LANG=en
-      - AIRANIS_SERVERS=geo,weather,web,encyclopedia,map,images,chart,office,news,shopping,music
+      - AIRANIS_SERVERS=geo,weather,web,encyclopedia,map,images,chart,office,news,shopping,music,code
       # Every server listens on 0.0.0.0 inside the container: give each one a token (the harness sends it, see
       # token_env in [mcp.<name>]), or keep the ports off the network.
       - GEO_MCP_HOST=0.0.0.0
@@ -22,11 +22,40 @@ services:
       - OFFICE_MCP_HOST=0.0.0.0
       - NEWS_MCP_HOST=0.0.0.0
       - SHOPPING_MCP_HOST=0.0.0.0
+      - CODE_MCP_HOST=0.0.0.0
       - SHOPPING_GROUP=family                  # members of this group share their lists
       - AIRANIS_DATA_URL=http://harness:8760   # the harness, as this container reaches it
       - SEARXNG_URL=http://searxng:8080
     volumes:
       - map-tiles:/app/tile-cache
+      - sandbox-socket:/run/sandbox
+    group_add: ["10001"]                       # reads the sandbox's socket
+
+  # Where the "code" server runs Python. Take it out, with "code" above, if you do not want it.
+  # It has no network at all: only the socket, shared with the servers' container.
+  sandbox:
+    build: ./sandbox
+    image: airanis-sandbox
+    restart: unless-stopped
+    init: true                                 # collects what the runs leave behind
+    network_mode: none
+    read_only: true
+    # runtime: runsc                           # gVisor, when installed: a second wall around the kernel
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, CHOWN, KILL, DAC_OVERRIDE, FOWNER]   # one account per run; the runs get none of them
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 3g
+    memswap_limit: 3g
+    cpus: 2
+    pids_limit: 200
+    environment:
+      - SANDBOX_SOCKET_GID=10001
+    tmpfs:
+      - /work:mode=0711,size=512m
+      - /dev/shm:mode=0700,size=1m
+    volumes:
+      - sandbox-socket:/run/sandbox
 
 volumes:
+  sandbox-socket:
   map-tiles:

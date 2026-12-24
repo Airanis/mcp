@@ -188,6 +188,24 @@ description = "Taille, format et métadonnées de l'image (date, appareil, prés
 [tools.images.remove_metadata]
 description = "La même image sans ses métadonnées (ni position GPS, ni appareil, ni date)."
 
+[groups.code]
+label = "Calcul et données"
+description = "Exécuter un programme Python isolé : calculs exacts, statistiques, analyse de fichiers CSV et Excel."
+hint = "Pour tout calcul ou toute analyse de fichier, écris un programme et lance-le au lieu de calculer de tête. Donne le résultat obtenu, jamais un résultat supposé."
+request = "\\b(python|csv|xlsx|tableur|écart[- ]type|médiane|régression)\\b"
+routing = """
+Calcule la moyenne et l'écart-type de ces valeurs
+Analyse ce fichier CSV
+Combien font 17 % de 3 482,50 sur 12 ans avec intérêts composés ?
+Quel est le total par mois dans ce tableau Excel ?
+Combien de jours entre ces deux dates ?
+Résous cette équation
+Convertis ce fichier CSV en Excel
+"""
+
+[tools.code.run_python]
+title = "Lancer un calcul"
+
 [groups.chart]
 label = "Graphiques"
 description = "Graphiques à partir de données présentes dans la conversation ou données par un autre outil."

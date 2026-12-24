@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 import pytest
 from PIL import Image
 
-from airanis_servers import chart, common, music, encyclopedia, geo, images, map as map_, news, office, reading, shopping, weather, web
+from airanis_servers import chart, code, common, music, encyclopedia, geo, images, map as map_, news, office, reading, shopping, weather, web
 
 FILE = "[AIRANIS_FILE]"
 
@@ -30,7 +30,7 @@ def photo(w=400, h=300, exif=True) -> str:
     return base64.b64encode(out.getvalue()).decode()
 
 
-@pytest.mark.parametrize("cls", [geo.Geo, weather.Weather, web.Web, encyclopedia.Encyclopedia, map_.Map, images.Images, chart.Chart, office.Office, news.News, reading.Reading, shopping.Shopping, music.Music])
+@pytest.mark.parametrize("cls", [geo.Geo, weather.Weather, web.Web, encyclopedia.Encyclopedia, map_.Map, images.Images, chart.Chart, office.Office, news.News, reading.Reading, shopping.Shopping, music.Music, code.Code])
 def test_servers_start_and_list_their_tools(cls):
     service = cls()
     tools = asyncio.run(service.mcp.list_tools())
