@@ -130,7 +130,7 @@ class Images(McpService):
         except Refused as exc:
             return f"Not done: {exc}."
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def crop(self, zone: Box = None, ratio: Annotated[str, "Or a ratio: 1:1, 4:3, 16:9, 9:16, 3:2…"] = "",
              position: Annotated[Literal["center", "top", "bottom", "left", "right"], "With a ratio: which part to keep"] = "center",
              images_base64: Pictures = None) -> str:
@@ -150,7 +150,7 @@ class Images(McpService):
             return self._give(img.crop((x, y, x + cw, y + ch)), say("Cropped picture", "Image recadrée"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def resize(self, width: Annotated[int, "Width in pixels (height follows when alone)"] = 0,
                height: Annotated[int, "Height in pixels (width follows when alone)"] = 0,
                max_side: Annotated[int, "Longest side in pixels"] = 0,
@@ -174,7 +174,7 @@ class Images(McpService):
             return self._give(img.resize(size, Image.Resampling.LANCZOS), say("Resized picture", "Image redimensionnée"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def rotate(self, angle: Annotated[float, "Degrees, clockwise"] = 0,
                mirror: Annotated[Literal["", "horizontal", "vertical"], "Flip"] = "",
                background: Annotated[str, "Colour of the corners after a rotation that is not a right angle"] = "white",
@@ -194,7 +194,7 @@ class Images(McpService):
             return self._give(img, say("Rotated picture", "Image pivotée"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def adjust(self, brightness: Annotated[float, "-100 to +100, 0 unchanged"] = 0, contrast: float = 0,
                saturation: float = 0, sharpness: float = 0,
                style: Annotated[Literal["", "black_and_white", "sepia", "auto"], "A style (auto: automatic contrast)"] = "",
@@ -215,7 +215,7 @@ class Images(McpService):
             return self._give(img, say("Adjusted picture", "Image retouchée"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def blur(self, zones: Annotated[list[list[float]], "Zones to hide: [[left, top, right, bottom], …] in %"],
              style: Annotated[Literal["blur", "pixelate", "black"], "How to hide them"] = "blur",
              strength: Annotated[int, "1 to 100"] = 60, images_base64: Pictures = None) -> str:
@@ -240,7 +240,7 @@ class Images(McpService):
             return self._give(img, say("Zones hidden", "Zones masquées"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def add_text(self, top: Annotated[str, "Text at the top (meme style)"] = "",
                  bottom: Annotated[str, "Text at the bottom (meme style)"] = "",
                  text: Annotated[str, "Or one text, placed with position"] = "",
@@ -269,7 +269,7 @@ class Images(McpService):
             return self._give(img, say("Text added", "Texte ajouté"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def annotate(self, items: Annotated[list[dict], "Marks: {type: box|circle|arrow|line|text, zone (box, circle) or "
                                                     "start/end [x, y] (arrow, line) or position [x, y] (text), in %; color; text}"],
                  images_base64: Pictures = None) -> str:
@@ -307,7 +307,7 @@ class Images(McpService):
             return self._give(img, say("Annotated picture", "Image annotée"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def combine(self, layout: Annotated[Literal["side_by_side", "vertical"], "How to put them together"] = "side_by_side",
                 captions: Annotated[list[str], "A caption for each picture"] = None, gap: int = 12,
                 background: str = "white", images_base64: Pictures = None) -> str:
@@ -341,7 +341,7 @@ class Images(McpService):
             return self._give(out, say("Pictures combined", "Images assemblées"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def convert(self, format: Annotated[Literal["jpg", "png", "webp"], "Format wanted"] = "jpg",
                 quality: Annotated[int, "30 to 100"] = 88, max_kb: Annotated[int, "Size to stay under, in KB (0: none)"] = 0,
                 images_base64: Pictures = None) -> str:
@@ -363,7 +363,7 @@ class Images(McpService):
             return self._give(img, say("Converted picture", "Image convertie"), fmt, q)
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["video"])
     def video_mosaic(self, every: Annotated[float, "Seconds between two pictures; 0 = chosen from the length"] = 0,
                      count: Annotated[int, "Or how many pictures over the whole video (60 at most)"] = 0,
                      video: Annotated[str, "Which video of the conversation (its name); empty = the last"] = "",
@@ -413,7 +413,7 @@ class Images(McpService):
             f"Mosaic of {name} shown to the person: {len(frames)} pictures, one every {step:g} s, over {length:.0f} s.",
             f"Mosaïque de {name} affichée : {len(frames)} images, une toutes les {step:g} s, sur {length:.0f} s."))
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def info(self, images_base64: Pictures = None) -> str:
         """Size, format and metadata of the picture (date, camera, whether a GPS position is inside)."""
         def work():
@@ -427,7 +427,7 @@ class Images(McpService):
             return "\n".join(lines)
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["image"])
     def remove_metadata(self, images_base64: Pictures = None) -> str:
         """The same picture without its metadata (no GPS position, camera or date)."""
         return self._run(lambda: self._give(upright(load(images_base64)), say("Picture without metadata", "Image sans métadonnées")))

@@ -81,7 +81,7 @@ class Code(McpService):
     def health(self) -> dict:
         return {"ok": True, "name": self.name, "sandbox": os.path.exists(self.socket)}
 
-    @tool
+    @tool(takes=["image", "document"])
     def run_python(self, code: Annotated[str, "The whole program: nothing is kept from an earlier run"],
                    seconds: Annotated[int, "Time allowed (1 to 60)"] = 30,
                    files: Annotated[list[dict] | None, "Filled by the harness"] = None,

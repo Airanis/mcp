@@ -568,7 +568,7 @@ class Reading(McpService):
         finally:
             con.close()
 
-    @tool(readonly=True)
+    @tool(readonly=True, takes=["document"])
     def long_documents(self, files: Files = None, airanis_user: User = "", airanis_conversation: Conversation = "") -> str:
         """The person's long documents (novels, big PDFs…) and how far their preparation is."""
         def work(con):
@@ -583,7 +583,7 @@ class Reading(McpService):
             return "Long documents:\n" + "\n".join(f"- {self._head(con, d)}" for d in docs)
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, takes=["document"])
     def plan_document(self, document: Document = "", files: Files = None, airanis_user: User = "",
                       airanis_conversation: Conversation = "") -> str:
         """Plan of a long document: its sections (chapters) with pages and words."""
@@ -594,7 +594,7 @@ class Reading(McpService):
                                                          for s in secs)
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, takes=["document"])
     def search_document(self, question: Annotated[str, "The full question"], document: Document = "",
                         n: Annotated[int, "Passages, 1-12"] = 6, files: Files = None, airanis_user: User = "",
                         airanis_conversation: Conversation = "") -> str:
@@ -622,7 +622,7 @@ class Reading(McpService):
             return "\n\n".join(out)
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, takes=["document"])
     def read_document(self, document: Document = "", section: Annotated[int, "Section number (see the plan)"] = 1,
                       page_start: Annotated[int, "Or a first page (0: by section)"] = 0,
                       page_end: Annotated[int, "Last page"] = 0,
@@ -655,7 +655,7 @@ class Reading(McpService):
             return f"“{d['name']}” — {title}\n\n{piece.strip()}{more}"
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, takes=["document"])
     def notes_document(self, document: Document = "", sections: Annotated[str, "Sections: 3, 3-7, 1,4,9; empty: all"] = "",
                        files: Files = None, airanis_user: User = "", airanis_conversation: Conversation = "") -> str:
         """Reading notes of sections of a long document (summary, people, places and times, to remember)."""
@@ -676,7 +676,7 @@ class Reading(McpService):
             return f"{self._head(con, d)}\n\n{text}{tail}"
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, takes=["document"])
     def analyse_document(self, instruction: Annotated[str, "What to do over the document (list the characters, find inconsistencies…)"],
                          document: Document = "", sections: Annotated[str, "Sections: 3, 3-7; empty: all"] = "",
                          full_text: Annotated[bool, "Work on the full text (only for a few short sections)"] = False,

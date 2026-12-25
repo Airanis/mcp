@@ -109,7 +109,7 @@ class Office(McpService):
 
     # Read ------------------------------------------------------------------------------------------------------
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["document"])
     def read_docx(self, document: Name = "", files: Files = None) -> str:
         """Text of a Word document of the conversation (paragraphs, then tables)."""
         def work():
@@ -122,7 +122,7 @@ class Office(McpService):
             return f"{name}:\n" + ("\n".join(parts) or "(empty)")
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["document"])
     def read_xlsx(self, document: Name = "", sheet_name: Annotated[str, "Exact sheet name (empty: list the sheets)"] = "",
                   files: Files = None) -> str:
         """A sheet of an Excel workbook of the conversation; without sheet_name, the list of its sheets."""
@@ -143,7 +143,7 @@ class Office(McpService):
             return f"{name}, {sheet_name}:\n" + ("\n".join(lines) or "(empty)")
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["document"])
     def read_pptx(self, document: Name = "", files: Files = None) -> str:
         """Text of each slide of a PowerPoint presentation of the conversation."""
         def work():
@@ -158,7 +158,7 @@ class Office(McpService):
 
     # Edit (always a new version) ---------------------------------------------------------------------------------
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["document"])
     def edit_docx(self, document: Name = "", find: Annotated[str, "Exact text to replace (empty: only append)"] = "",
                   replace: Annotated[str, "Replacement text"] = "",
                   append: Annotated[str, "Paragraph to add at the end"] = "", files: Files = None) -> str:
@@ -180,7 +180,7 @@ class Office(McpService):
             return self._give(doc.save, edited_name(name), "docx", say("New version", "Nouvelle version"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, text="", needs=["document"])
     def edit_xlsx(self, sheet_name: Annotated[str, "Exact sheet name"], document: Name = "",
                   cell: Annotated[str, "Cell to change, e.g. B3"] = "",
                   value: Annotated[Any, "New value of the cell (text or number)"] = None,
@@ -207,7 +207,7 @@ class Office(McpService):
             return self._give(wb.save, edited_name(name), "xlsx", say("New version", "Nouvelle version"))
         return self._run(work)
 
-    @tool(readonly=True)
+    @tool(readonly=True, needs=["document"])
     def edit_pptx(self, document: Name = "", slide_index: Annotated[int, "Slide to change, from 1 (0: none)"] = 0,
                   new_text: Annotated[str, "New text of that slide's first text box"] = "",
                   add_slide_title: Annotated[str, "Title of a slide to add at the end"] = "",
