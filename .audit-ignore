@@ -1,0 +1,2 @@
+# Known vulnerabilities accepted by the audit: identifier, then why. To be removed once a fixed version exists.
+CVE-2026-137940 Pillow, ImageMath only: the servers never use it, and the sandbox has no network and no rights. No fixed version.

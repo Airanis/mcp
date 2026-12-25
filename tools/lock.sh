@@ -1,0 +1,16 @@
+#!/bin/sh
+# Writes the lock files: the exact version and SHA-256 of every package of the images (Python 3.12, Linux).
+# Needs uv (https://docs.astral.sh/uv). Versions already locked are kept; to move to the latest: tools/lock.sh --upgrade
+set -eu
+cd "$(dirname "$0")/.."
+UV="uv pip compile --quiet --no-config --python-version 3.12"
+lock() {
+  out=$1; shift
+  $UV --python-platform x86_64-unknown-linux-gnu --generate-hashes --custom-compile-command tools/lock.sh -o "$out" "$@"
+  # The same packages on arm64, or stop.
+  arm=$($UV --python-platform aarch64-unknown-linux-gnu --no-header --no-annotate -c "$out" "$@" | grep == | sort)
+  [ "$arm" = "$(grep -oE '^[^ #]+==[^ ;]+' "$out" | sort)" ] || { echo "$out: arm64 needs other packages" >&2; exit 1; }
+}
+# The harness (its base for MCP servers) is a second build context, next to this folder.
+lock requirements.lock "${HARNESS:-../harness}/requirements.txt" requirements.txt "$@"
+lock sandbox/requirements.lock sandbox/requirements.txt "$@"
