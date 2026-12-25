@@ -12,22 +12,29 @@ Le milieu entre ces trois villes
 """
 
 [tools.geo.distance]
+command = "distance"
 description = "Distance en km entre deux points, avec le cap dans chaque sens."
 [tools.geo.bearing]
+command = "cap"
 description = "Cap (degrés depuis le nord) d'un point A vers un point B."
 [tools.geo.destination_point]
+command = "point-arrivee"
 description = "Point atteint en suivant un cap sur une distance depuis un lieu."
 params.bearing_deg = "Cap en degrés (0 nord, 90 est, 180 sud, 270 ouest)"
 params.dist_km = "Distance en kilomètres"
 [tools.geo.midpoint]
+command = "point-milieu"
 description = "Centre géographique de plusieurs points."
 params.points = "Points [[lat, lon], …] en degrés décimaux"
 [tools.geo.alignment]
+command = "alignement"
 description = "Dans quelle mesure des points sont alignés : score R², 1,0 = parfaitement alignés."
 params.points = "Points [[lat, lon], …] en degrés décimaux"
 [tools.geo.line_intersection]
+command = "intersection"
 description = "Point où la droite 1-2 croise la droite 3-4 (approximation plane, moins de 500 km)."
 [tools.geo.solar_azimuth]
+command = "azimut-soleil"
 description = "Azimut et hauteur du soleil en un lieu et à une heure."
 params.datetime_utc = "Date et heure UTC, ISO 8601 (ex. 2026-06-21T12:00:00) ; vide : maintenant"
 
@@ -45,6 +52,7 @@ Il y aura du vent pour la sortie en mer ?
 """
 
 [tools.weather.get_weather]
+command = "meteo"
 description = "Météo actuelle et prévisions jour par jour (jusqu'à 16 jours) d'une ville. Sans dates : aujourd'hui et les deux jours suivants."
 params.city = "Ville, avec son pays si ambigu (ex. « Paris », « Saint-Claude, France »)"
 params.start_date = "Premier jour voulu, AAAA-MM-JJ (défaut : aujourd'hui)"
@@ -67,11 +75,13 @@ Lis cette page et résume-la
 """
 
 [tools.web.search_web]
+command = "chercher-web"
 description = "Cherche sur le web : titre, adresse et extrait des meilleurs résultats (images : les images aussi)."
 params.query = "Ce qu'il faut chercher"
 params.categories = "Type de résultats"
 params.num_results = "Nombre de résultats (20 au plus)"
 [tools.web.read_page]
+command = "lire-page"
 description = "Lit une page web (ou un fichier texte) et en renvoie le texte lisible."
 params.url = "Adresse de la page (http ou https)"
 params.max_chars = "Longueur maximale du texte"
@@ -92,6 +102,7 @@ Cherche sur Vikidia les volcans pour un enfant
 """
 
 [tools.encyclopedia.search_encyclopedia]
+command = "chercher-encyclopedie"
 description = "Résumé court d'un article d'encyclopédie (Wikipédia, ou Vikidia pour les enfants), avec sa source."
 params.query = "Sujet à chercher"
 params.source = "vikidia (pour les enfants) ou wikipedia"
@@ -109,6 +120,7 @@ Où se trouvent ces restaurants ?
 """
 
 [tools.map.show_map]
+command = "afficher-carte"
 description = "Dessine une carte OpenStreetMap avec des points et des tracés, donnée à la personne en image, avec la liste numérotée."
 params.points = "Points : {lat, lon, label?, group? (une couleur et une légende par groupe), color?}"
 params.lines = "Tracés : {points: [[lat, lon], …], color?}"
@@ -132,31 +144,37 @@ Montre-moi la vidéo image par image toutes les 10 secondes
 """
 
 [tools.images.crop]
+command = "recadrer-image"
 description = "Recadre l'image : une zone en %, ou un format (1:1, 16:9…) avec la partie à garder."
 params.zone = "[gauche, haut, droite, bas] en % de l'image (0-100)"
 params.ratio = "Ou un format : 1:1, 4:3, 16:9, 9:16, 3:2…"
 params.position = "Avec un format : la partie à garder"
 [tools.images.resize]
+command = "redimensionner-image"
 description = "Change la taille : largeur et/ou hauteur, plus grand côté, ou pourcentage."
 params.width = "Largeur en pixels (la hauteur suit si seule)"
 params.height = "Hauteur en pixels (la largeur suit si seule)"
 params.max_side = "Plus grand côté en pixels"
 params.percent = "Échelle en % (50 = moitié)"
 [tools.images.rotate]
+command = "pivoter-image"
 description = "Pivote (degrés, sens horaire) et/ou retourne l'image."
 params.angle = "Degrés, sens horaire"
 params.mirror = "Miroir"
 params.background = "Couleur des coins après une rotation qui n'est pas un angle droit"
 [tools.images.adjust]
+command = "regler-image"
 description = "Règle luminosité, contraste, saturation, netteté (-100 à +100) et/ou un style (noir et blanc, sépia, auto)."
 params.brightness = "-100 à +100, 0 inchangé"
 params.style = "Un style (auto : contraste automatique)"
 [tools.images.blur]
+command = "flouter-image"
 description = "Masque des zones de l'image (visages, plaques…) : flou, pixelisation ou bandeau noir."
 params.zones = "Zones à masquer : [[gauche, haut, droite, bas], …] en %"
 params.style = "Façon de masquer"
 params.strength = "1 à 100"
 [tools.images.add_text]
+command = "texte-image"
 description = "Écrit du texte sur l'image : en haut et/ou en bas (style mème), ou un texte à une position."
 params.top = "Texte en haut (style mème)"
 params.bottom = "Texte en bas (style mème)"
@@ -167,25 +185,31 @@ params.outline = "Couleur du contour"
 params.size = "Hauteur des lettres en % de l'image (3-20)"
 params.capitals = "Majuscules pour haut et bas"
 [tools.images.annotate]
+command = "annoter-image"
 description = "Dessine des cadres, cercles, flèches et étiquettes sur l'image."
 params.items = "Repères : {type: box|circle|arrow|line|text, zone (box, circle) ou start/end [x, y] (arrow, line) ou position [x, y] (text), en % ; color ; text}"
 [tools.images.combine]
+command = "assembler-images"
 description = "Assemble les images envoyées (2 ou 3) côte à côte ou l'une sous l'autre, avec légendes."
 params.layout = "Disposition"
 params.captions = "Une légende par image"
 [tools.images.convert]
+command = "convertir-image"
 description = "Convertit l'image (JPEG, PNG, WebP), éventuellement sous une taille de fichier."
 params.format = "Format voulu"
 params.quality = "30 à 100"
 params.max_kb = "Taille à ne pas dépasser, en Ko (0 : aucune)"
 [tools.images.video_mosaic]
+command = "mosaique-video"
 description = "Mosaïque d'une vidéo de la conversation : une image toutes les quelques secondes, avec son temps, en grille, pour voir son déroulé d'un coup d'œil (affichée, rien n'est gardé)."
 params.every = "Secondes entre deux images ; 0 = selon la durée"
 params.count = "Ou combien d'images sur toute la vidéo (60 au plus)"
 params.video = "Quelle vidéo de la conversation (son nom) ; vide = la dernière"
 [tools.images.info]
+command = "infos-image"
 description = "Taille, format et métadonnées de l'image (date, appareil, présence d'une position GPS)."
 [tools.images.remove_metadata]
+command = "nettoyer-image"
 description = "La même image sans ses métadonnées (ni position GPS, ni appareil, ni date)."
 
 [groups.code]
@@ -204,6 +228,7 @@ Convertis ce fichier CSV en Excel
 """
 
 [tools.code.run_python]
+command = "python"
 title = "Lancer un calcul"
 
 [groups.chart]
@@ -218,6 +243,7 @@ Fais un histogramme par mois
 """
 
 [tools.chart.create_chart]
+command = "graphique"
 description = "Fait un graphique à partir de lignes de données et le donne à la personne en image. Ne jamais inventer de valeurs manquantes."
 params.title = "Titre court et descriptif"
 params.data = "Lignes de données, valeurs simples uniquement"
@@ -243,22 +269,27 @@ Renvoie-moi le fichier au format docx
 """
 
 [tools.office.read_docx]
+command = "lire-word"
 description = "Texte d'un document Word de la conversation (paragraphes, puis tableaux)."
 params.document = "Nom du fichier (vide : le dernier de ce type)"
 [tools.office.read_xlsx]
+command = "lire-excel"
 description = "Une feuille d'un classeur Excel de la conversation ; sans sheet_name, la liste des feuilles."
 params.document = "Nom du fichier (vide : le dernier de ce type)"
 params.sheet_name = "Nom exact de la feuille (vide : liste des feuilles)"
 [tools.office.read_pptx]
+command = "lire-powerpoint"
 description = "Texte de chaque diapositive d'une présentation PowerPoint de la conversation."
 params.document = "Nom du fichier (vide : le dernier de ce type)"
 [tools.office.edit_docx]
+command = "modifier-word"
 description = "Modifie un document Word : remplace un texte trouvé tel quel et/ou ajoute un paragraphe à la fin. Donne une nouvelle version."
 params.document = "Nom du fichier (vide : le dernier de ce type)"
 params.find = "Texte exact à remplacer (vide : seulement ajouter)"
 params.replace = "Texte de remplacement"
 params.append = "Paragraphe à ajouter à la fin"
 [tools.office.edit_xlsx]
+command = "modifier-excel"
 description = "Modifie un classeur Excel : change une cellule et/ou ajoute une ligne en fin de feuille. Donne une nouvelle version."
 params.document = "Nom du fichier (vide : le dernier de ce type)"
 params.sheet_name = "Nom exact de la feuille"
@@ -266,6 +297,7 @@ params.cell = "Cellule à changer, ex. B3"
 params.value = "Nouvelle valeur de la cellule (texte ou nombre)"
 params.append_row = "Valeurs d'une ligne à ajouter en fin de feuille"
 [tools.office.edit_pptx]
+command = "modifier-powerpoint"
 description = "Modifie une présentation PowerPoint : remplace le texte d'une diapositive et/ou ajoute une diapositive titre + puces. Donne une nouvelle version."
 params.document = "Nom du fichier (vide : le dernier de ce type)"
 params.slide_index = "Diapositive à changer, à partir de 1 (0 : aucune)"
@@ -273,12 +305,15 @@ params.new_text = "Nouveau texte de la première zone de texte de cette diaposit
 params.add_slide_title = "Titre d'une diapositive à ajouter à la fin"
 params.add_slide_bullets = "Puces de cette nouvelle diapositive"
 [tools.office.write_docx]
+command = "creer-word"
 description = "Écrit un nouveau document Word (un titre, puis des paragraphes)."
 params.paragraphs = "Paragraphes, dans l'ordre"
 [tools.office.write_xlsx]
+command = "creer-excel"
 description = "Écrit un nouveau classeur Excel à partir de lignes de valeurs."
 params.rows = "Lignes, chacune une liste de valeurs ; la première peut être les en-têtes"
 [tools.office.write_pptx]
+command = "creer-powerpoint"
 description = "Écrit une nouvelle présentation PowerPoint : une diapositive de titre, puis des diapositives titre + puces."
 params.slides = "Diapositives : {title, bullets: [texte, …]}"
 
@@ -297,6 +332,7 @@ Du nouveau sur le conflit en Ukraine ?
 """
 
 [tools.news.search_news]
+command = "chercher-actualites"
 description = "Cherche, fusionne et trie les actualités d'une période, avec le nombre d'articles par média et par jour."
 params.query = "Sujet (\"expression exacte\", -mot exclu, OR). Vide : dernières nouvelles des flux"
 params.period = "2h, 24h, aujourd'hui, hier, cette semaine, la semaine dernière, 7 jours, ce mois-ci, le mois dernier, septembre 2026…"
@@ -307,9 +343,11 @@ params.language = "Code de langue pour le web (fr, en, de…)"
 params.source = "Un seul média (ex. bbc, lemonde)"
 params.limit = "50 au plus"
 [tools.news.read_article]
+command = "lire-article"
 description = "Texte intégral d'un article (un article payant peut être partiel)."
 params.url = "Adresse de l'article"
 [tools.news.list_news_sources]
+command = "sources-actualites"
 description = "Les sources : flux RSS/Atom choisis et moteurs d'actualités du web."
 
 [groups.reading]
@@ -326,16 +364,20 @@ Y a-t-il des incohérences dans la chronologie de mon manuscrit ?
 """
 
 [tools.reading.long_documents]
+command = "documents-longs"
 description = "Les documents longs de la personne (romans, gros PDF…) et l'avancement de leur préparation."
 [tools.reading.plan_document]
+command = "plan-document"
 description = "Plan d'un document long : sections (chapitres) avec pages et nombre de mots."
 params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
 [tools.reading.search_document]
+command = "chercher-document"
 description = "Passages d'un document long qui répondent à une question, avec section et page."
 params.question = "La question complète"
 params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
 params.n = "Nombre de passages, 1 à 12"
 [tools.reading.read_document]
+command = "lire-document"
 description = "Texte intégral d'une section (chapitre) ou de pages d'un document long, par tranches de 12 000 caractères."
 params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
 params.section = "Numéro de section (voir le plan)"
@@ -343,10 +385,12 @@ params.page_start = "Ou une première page (0 : par section)"
 params.page_end = "Dernière page"
 params.offset = "Pour continuer une longue section : le caractère indiqué à la fin de la tranche précédente"
 [tools.reading.notes_document]
+command = "notes-document"
 description = "Fiches de lecture de sections d'un document long (résumé, personnages, lieux et moments, à retenir)."
 params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
 params.sections = "Sections : 3, 3-7, 1,4,9 ; vide : toutes"
 [tools.reading.analyse_document]
+command = "analyser-document"
 description = "Une consigne appliquée à tout un document long (ou à des sections), d'après ses fiches de lecture ou son texte intégral."
 params.instruction = "Ce qu'il faut faire sur le document (lister les personnages, repérer les incohérences…)"
 params.document = "Nom (approché) ou identifiant du document ; vide : le dernier document long de la conversation"
@@ -368,39 +412,48 @@ Qu'est-ce qu'on achète d'habitude ?
 """
 
 [tools.shopping.show_list]
+command = "liste-courses"
 description = "Ce qu'il y a sur une liste de courses."
 params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
 
 [tools.shopping.lists]
+command = "listes-courses"
 description = "Les listes de courses existantes, avec leur nombre d'articles."
 
 [tools.shopping.add_items]
+command = "ajouter-courses"
 description = "Ajoute des articles à une liste de courses (un article déjà présent n'est pas ajouté deux fois)."
 params.items = "Les articles, tels qu'ils sont dits, avec leur quantité s'il y en a (« 2 l de lait »)"
 params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
 
 [tools.shopping.remove_items]
+command = "retirer-courses"
 description = "Retire des articles d'une liste de courses : achetés, ou plus nécessaires."
 params.items = "Les articles à retirer, tels qu'ils sont sur la liste ou approchant"
 params.bought = "Vrai s'ils ont été achetés (retenus comme achats habituels), faux s'ils ne sont simplement plus nécessaires"
 params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
 
 [tools.shopping.clear_list]
+command = "vider-courses"
 description = "Vide une liste de courses (après les courses, quand tout a été acheté ou n'est plus nécessaire)."
 params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
 
 [tools.shopping.usual_items]
+command = "courses-habituelles"
 description = "Ce qui est acheté d'habitude, d'après les courses passées : pour suggérer quoi ajouter."
 params.query = "Ce qu'il faut chercher (« petit-déjeuner », « ménage »…) ; vide : tout"
 
 [tools.shopping.scan_product]
+command = "scanner-courses"
 description = "Ouvre le lecteur de code-barres de la personne pour ajouter un produit par son code (quand elle veut scanner)."
 params.list_name = "Liste où ajouter le produit (par défaut : la principale)"
 
 [tools.shopping.photograph_list]
+command = "photographier-liste"
 description = "Ouvre l'appareil photo de la personne pour photographier une liste écrite, une recette ou un placard ; ajoute ensuite ce qu'on y voit avec add_items."
 
 [tools.shopping.add_barcode]
+command = "code-barres-courses"
 description = "Ajoute un produit à une liste de courses à partir de son code-barres (après un scan)."
 params.code = "Les chiffres du code-barres (EAN-13, UPC…)"
 params.list_name = "Nom de la liste (par défaut : la liste de courses principale)"
@@ -420,12 +473,14 @@ Montre-moi les accords Do Sol La mineur Fa
 """
 
 [tools.music.metronome]
+command = "metronome"
 description = "Affiche un métronome que la personne lance sur son téléphone (tempo modifiable, tempo au toucher)."
 params.bpm = "Tempo, de 20 à 300 battements par minute"
 params.beats = "Temps par mesure (3 pour une valse, 4 le plus souvent, 6 pour du 6/8)"
 params.subdivision = "Clics par temps : 1, 2 (croches), 3 (triolets) ou 4 (doubles croches)"
 params.accent = "Un clic plus fort sur le premier temps"
 [tools.music.show_tablature]
+command = "afficher-tablature"
 description = "Affiche une tablature de guitare (basse, ukulélé…), lue en ASCII ou depuis des notes, éventuellement transposée ou réécrite pour un autre accordage, avec un métronome à son tempo."
 params.tab = "Une tablature ASCII (une ligne par corde, la plus aiguë en haut, ex. e|--0--3--|) ; vide si notes est donné"
 params.notes = "Ou les notes : {\"t\": colonne, \"s\": corde (0 = la plus grave), \"f\": case}"
@@ -436,6 +491,7 @@ params.capo = "Case du capodastre à indiquer (les cases comptent depuis lui)"
 params.tempo = "Tempo en bpm, pour proposer un métronome ; 0 = aucun"
 params.title = "Titre"
 [tools.music.chord_shapes]
+command = "accords-guitare"
 description = "Montre comment jouer des accords à la guitare en accordage standard (position ouverte, sinon barré), en tablature, une colonne par accord. Écris les accords en notation anglaise (C, Am, F#m, Bb7…)."
 params.chords = "Accords séparés par des espaces ou des virgules (C Am F G, Bb7, F#m…)"
 params.title = "Titre"

@@ -11,7 +11,7 @@ on:
 permissions:
   contents: read
 env:
-  HARNESS_REF: v0.2.0      # the harness version this image is built with
+  HARNESS_REF: 1e234a302e9a38c7ce509aed5ba9a995318e69eb      # the harness this image is built with (the first with @tool(needs=…); a tag at the next release)
 jobs:
   test:
     runs-on: ubuntu-24.04
