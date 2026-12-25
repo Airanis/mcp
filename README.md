@@ -30,7 +30,7 @@ the group to children (`profiles`), and do not start `sandbox/runner.py` outside
 
 ## Run
 
-Ready-made image: `ghcr.io/airanis/mcp:0.2` (amd64, arm64). To build it yourself:
+Ready-made image: `ghcr.io/airanis/mcp:0.3` (amd64, arm64). To build it yourself:
 
     docker build --build-context harness=../harness -t airanis-mcp .
     docker run --rm -e AIRANIS_SERVERS=geo,weather -p 8411:8411 -p 8412:8412 \
@@ -107,6 +107,10 @@ again), so neither the model nor a page it reads can reach your local services.
 
     pip install -r ../harness/requirements.txt -r requirements.txt pytest
     pytest
+
+## Changelog
+
+The changes of all the services: [CHANGELOG.md](https://github.com/Airanis/harness/blob/main/CHANGELOG.md) in harness.
 
 ## Disclaimer
 
