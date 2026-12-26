@@ -31,7 +31,7 @@ conversation, 60 s, 2 GB, and everything it started is killed at the end. Nothin
 shares the machine's kernel; `runtime: runsc` (gVisor) adds a wall there. Do not give the group to children
 (`profiles`), and do not start `sandbox/runner.py` outside of its container.
 
-### Pictures, voices, sounds
+### Pictures, voices, sounds, videos
 `create` makes nothing itself: it asks a model you already run, and is started only when named in `AIRANIS_SERVERS`.
 Only the tools whose address is given are offered.
 
@@ -40,10 +40,12 @@ Only the tools whose address is given are offered.
 | `make_image` | `CREATE_IMAGE_URL`, `CREATE_IMAGE_API` | `openai` (default): LocalAI and others with that API; `sdwebui`: AUTOMATIC1111, Forge, SD.Next (`--api`); `comfyui` |
 | `read_aloud` | `CREATE_SPEECH_URL` | any server with OpenAI's speech API: Kokoro-FastAPI, LocalAI, openedai-speech |
 | `make_sound` | `CREATE_SOUND_URL` | ComfyUI, with a workflow for sound or music |
+| `make_video` | `CREATE_VIDEO_URL` | ComfyUI, with a workflow for a short MP4 or WebM video |
 
 For ComfyUI, build the workflow there, export it for the API and write `"%prompt%"`, `"%negative%"`, `"%width%"`,
-`"%height%"`, `"%seconds%"` and `"%seed%"` where the values go; give the file as `CREATE_IMAGE_WORKFLOW` or
-`CREATE_SOUND_WORKFLOW`. One creation at a time; each shows in "Work in progress", then in the conversation. An image
+`"%height%"`, `"%seconds%"`, `"%frames%"` and `"%seed%"` where the values go; give the file as `CREATE_IMAGE_WORKFLOW`,
+`CREATE_SOUND_WORKFLOW` or `CREATE_VIDEO_WORKFLOW`. Videos last `CREATE_VIDEO_SECONDS` at most (5), at `CREATE_VIDEO_FPS` (16),
+and 25 MB. One creation at a time; each shows in "Work in progress", then in the conversation. An image
 model has no idea of who is asking: `CREATE_NEGATIVE` only asks it to avoid nudity and gore, it is not a filter. Do not
 give this group to children (`profiles`).
 

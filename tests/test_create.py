@@ -10,12 +10,13 @@ from airanis_servers.create import Create, Failed, filled, kind_of
 
 PNG, MP3, FLAC = b"\x89PNG\r\n\x1a\n" + b"0" * 50, b"ID3" + b"0" * 50, b"fLaC" + b"0" * 50
 WORKFLOW = {"3": {"class_type": "KSampler", "inputs": {"seed": "%seed%", "model": ["4", 0]}}, "6": {"inputs": {"text": "photo of %prompt%, sharp"}},
-            "7": {"inputs": {"seconds": "%seconds%", "width": "%width%"}}}
+            "7": {"inputs": {"seconds": "%seconds%", "width": "%width%"}},
+            "8": {"inputs": {"length": "%frames%"}}}
 
 
 @pytest.fixture
 def world(monkeypatch, tmp_path):
-    for k in ("IMAGE_URL", "IMAGE_API", "IMAGE_MODEL", "SPEECH_URL", "SOUND_URL"):
+    for k in ("IMAGE_URL", "IMAGE_API", "IMAGE_MODEL", "SPEECH_URL", "SOUND_URL", "VIDEO_URL", "VIDEO_SECONDS", "VIDEO_FPS"):
         monkeypatch.delenv(f"CREATE_{k}", raising=False)
     (tmp_path / "w.json").write_text(json.dumps(WORKFLOW))
     seen = []
@@ -83,6 +84,21 @@ def test_a_sound_from_a_workflow(world):
     assert isinstance(sent["3"]["inputs"]["seed"], int) and sent["3"]["inputs"]["model"] == ["4", 0]
     assert sent["6"]["inputs"]["text"] == "photo of rain, sharp" and sent["7"]["inputs"] == {"seconds": 180, "width": "%width%"}
     assert seen[-1][1] == {"filename": "a.flac", "subfolder": "x", "type": "output"}
+
+
+@pytest.mark.parametrize("where, data, kind", [("images", b"\0\0\0\x20ftypisom" + b"0" * 50, "mp4"), ("gifs", b"\x1a\x45\xdf\xa3" + b"0" * 50, "webm")])
+def test_a_video(world, where, data, kind):
+    def play(r):
+        if r.url.path == "/prompt":
+            return httpx.Response(200, json={"prompt_id": "v"})
+        if r.url.path == "/view":
+            return httpx.Response(200, content=data)
+        return httpx.Response(200, json={"v": {"outputs": {"9": {where: [{"filename": "a", "subfolder": "", "type": "output"}]}}}})
+    s, seen = world(play, VIDEO_URL="http://comfy", VIDEO_WORKFLOW="WORKFLOW")
+    f = held(result(s, s.make_video("waves", "portrait", 60, "Vagues")))
+    assert f["name"] == f"vagues.{kind}" and f["type"] == f"video/{kind}" and base64.b64decode(f["data"]) == data
+    sent = seen[0][1]["prompt"]
+    assert sent["7"]["inputs"] == {"seconds": 5, "width": 480} and sent["8"]["inputs"]["length"] == 81
 
 
 @pytest.mark.parametrize("answer, said", [(httpx.Response(500), "500"), (httpx.Response(200, json={}), "unexpected"),

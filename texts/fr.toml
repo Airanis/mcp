@@ -528,3 +528,12 @@ description = "Fabrique un nouveau son ou un morceau de musique à partir d'une 
 params.prompt = "Le son ou la musique, en anglais : instruments, ambiance, tempo, ou ce qui fait le bruit"
 params.seconds = "Durée, de 1 à 180"
 params.title = "Quelques mots, dans la langue de la personne"
+
+[tools.create.make_video]
+command = "video"
+description = "Fabrique une nouvelle vidéo courte à partir d'une description ; cela prend des minutes. Pas pour une image fixe ni pour changer une vidéo existante."
+params.prompt = "La scène, en anglais : sujet, ce qui bouge, lieu, lumière, caméra ; pas de consigne"
+params.shape = "Forme de la vidéo"
+params.seconds = "Durée ; quelques secondes, le serveur la garde courte"
+params.title = "Quelques mots, dans la langue de la personne"
+
