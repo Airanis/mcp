@@ -19,6 +19,7 @@ trafilatura (news).
 | `shopping` | 8422 | show_list, lists, add_items, remove_items, clear_list, usual_items, scan_product, photograph_list, add_barcode | Open Food Facts (barcodes, optional) |
 | `music` | 8423 | metronome, show_tablature (ASCII or notes, transposed, another tuning), chord_shapes; shown as widgets | nothing |
 | `code` | 8424 | run_python (calculations, CSV and Excel files, charts) | its sandbox, below |
+| `create` | 8425 | make_image, read_aloud, make_sound | your own image, voice and sound servers, below |
 
 ### The code server and its sandbox
 `code` runs nothing itself: it sends the program to `sandbox/`, a container of its own reached through a Unix socket
@@ -29,6 +30,22 @@ conversation, 60 s, 2 GB, and everything it started is killed at the end. Nothin
 `tools/check-sandbox.sh <servers' container>` checks these walls from the inside: run it after installing. A container
 shares the machine's kernel; `runtime: runsc` (gVisor) adds a wall there. Do not give the group to children
 (`profiles`), and do not start `sandbox/runner.py` outside of its container.
+
+### Pictures, voices, sounds
+`create` makes nothing itself: it asks a model you already run, and is started only when named in `AIRANIS_SERVERS`.
+Only the tools whose address is given are offered.
+
+| Tool | Address | Works with |
+|---|---|---|
+| `make_image` | `CREATE_IMAGE_URL`, `CREATE_IMAGE_API` | `openai` (default): LocalAI and others with that API; `sdwebui`: AUTOMATIC1111, Forge, SD.Next (`--api`); `comfyui` |
+| `read_aloud` | `CREATE_SPEECH_URL` | any server with OpenAI's speech API: Kokoro-FastAPI, LocalAI, openedai-speech |
+| `make_sound` | `CREATE_SOUND_URL` | ComfyUI, with a workflow for sound or music |
+
+For ComfyUI, build the workflow there, export it for the API and write `"%prompt%"`, `"%negative%"`, `"%width%"`,
+`"%height%"`, `"%seconds%"` and `"%seed%"` where the values go; give the file as `CREATE_IMAGE_WORKFLOW` or
+`CREATE_SOUND_WORKFLOW`. One creation at a time; each shows in "Work in progress", then in the conversation. An image
+model has no idea of who is asking: `CREATE_NEGATIVE` only asks it to avoid nudity and gore, it is not a filter. Do not
+give this group to children (`profiles`).
 
 ## Run
 
@@ -100,6 +117,7 @@ Facts by default; empty: never call out) names scanned products, and the name is
 | `NEWS_FEEDS` | news | RSS/Atom feeds, comma-separated or a file with one per line (read when asked, cached 10 min) |
 | `READING_DB`, `READING_LLM_URL`, `READING_LLM_MODEL`, `READING_EMBED_URL`, `READING_EMBED_MODEL`, `READING_ACTIVITY_URL`, `READING_KEEP_DAYS` | reading | database, Ollama-compatible model and embeddings, the harness's /activity, days a document unused is kept (90) |
 | `NEWS_TIMEZONE` | news | for "today", "yesterday"… (default UTC) |
+| `CREATE_IMAGE_MODEL`, `CREATE_IMAGE_STEPS`, `CREATE_NEGATIVE`, `CREATE_SPEECH_MODEL`, `CREATE_SPEECH_VOICE`, `CREATE_IMAGE_KEY`, `CREATE_SPEECH_KEY`, `CREATE_SOUND_KEY` | create | model, steps (sdwebui, 25), what to avoid, voice, bearer tokens of those servers |
 | `HTTPS_PROXY` | all | honoured for outgoing calls |
 
 `read_page` and `read_article` only read public addresses (no localhost, private networks or other ports, redirects checked

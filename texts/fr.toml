@@ -496,3 +496,35 @@ description = "Montre comment jouer des accords à la guitare en accordage stand
 params.chords = "Accords séparés par des espaces ou des virgules (C Am F G, Bb7, F#m…)"
 params.title = "Titre"
 
+[groups.create]
+label = "Création"
+description = "Images, voix, sons et musiques fabriqués par les modèles de cette installation."
+hint = "Ce qui est fabriqué s'affiche tout seul dans la conversation, un peu plus tard : n'écris ni lien ni nom de fichier."
+routing = """
+Dessine un chat sur un bateau
+Fais-moi une image de château au coucher du soleil
+Crée une illustration pour l'anniversaire de Lucie
+Lis ce texte à voix haute dans un fichier audio
+Fais un fichier son de cette histoire
+Compose une musique calme de 30 secondes
+Fabrique un bruit de pluie
+"""
+
+[tools.create.make_image]
+command = "image"
+description = "Dessine une nouvelle image à partir d'une description. Pas pour un graphique, une carte ni la retouche d'une image existante."
+params.prompt = "Ce qu'il faut montrer, en anglais : sujet, lieu, lumière, style ; pas de consigne"
+params.shape = "Forme de l'image : square (carrée), landscape (paysage), portrait"
+params.title = "Quelques mots, dans la langue de la personne"
+[tools.create.read_aloud]
+command = "lire-en-audio"
+description = "Fait un fichier son d'un texte dit à voix haute (un message, une histoire, une dictée)."
+params.text = "Les mots à dire, tels quels"
+params.voice = "Nom d'une voix ; vide : la voix habituelle"
+params.title = "Quelques mots, dans la langue de la personne"
+[tools.create.make_sound]
+command = "son"
+description = "Fabrique un nouveau son ou un morceau de musique à partir d'une description. Pas pour une voix qui lit un texte."
+params.prompt = "Le son ou la musique, en anglais : instruments, ambiance, tempo, ou ce qui fait le bruit"
+params.seconds = "Durée, de 1 à 180"
+params.title = "Quelques mots, dans la langue de la personne"
