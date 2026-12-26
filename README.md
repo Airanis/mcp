@@ -22,11 +22,13 @@ trafilatura (news).
 
 ### The code server and its sandbox
 `code` runs nothing itself: it sends the program to `sandbox/`, a container of its own reached through a Unix socket
-(docker-compose.example.yml). The sandbox has **no network**, a read-only system and no privilege; each run has its own
-account, an empty folder with the files of the conversation, 60 s, 2 GB, and everything it started is killed at the end.
-Nothing is kept from one run to the next. `tools/check-sandbox.sh <servers' container>` checks these walls from the inside:
-run it after installing. A container shares the machine's kernel; `runtime: runsc` (gVisor) adds a wall there. Do not give
-the group to children (`profiles`), and do not start `sandbox/runner.py` outside of its container.
+(docker-compose.example.yml). Ready-made image: `ghcr.io/airanis/sandbox:0.3` (amd64, arm64), of the same version as
+the servers' image; start it with the same options as in that file, they are its walls. The sandbox has **no
+network**, a read-only system and no privilege; each run has its own account, an empty folder with the files of the
+conversation, 60 s, 2 GB, and everything it started is killed at the end. Nothing is kept from one run to the next.
+`tools/check-sandbox.sh <servers' container>` checks these walls from the inside: run it after installing. A container
+shares the machine's kernel; `runtime: runsc` (gVisor) adds a wall there. Do not give the group to children
+(`profiles`), and do not start `sandbox/runner.py` outside of its container.
 
 ## Run
 
